@@ -1,3 +1,4 @@
+import './map-upsert-polyfill.js';
 import * as pdfjsLib from 'pdfjs-dist';
 import './setup-pdf-worker.js';
 import type { DocumentInitParameters } from 'pdfjs-dist/types/src/display/api';
