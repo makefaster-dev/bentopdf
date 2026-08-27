@@ -3,8 +3,8 @@ import {
   downloadFile,
   readFileAsArrayBuffer,
   formatBytes,
-  getPDFDocument,
 } from '../utils/helpers.js';
+import { getPDFDocument } from '../utils/pdf-document.js';
 import { loadPdfWithPasswordPrompt } from '../utils/password-prompt.js';
 import { state } from '../state.js';
 import { PDFDocument } from 'pdf-lib';

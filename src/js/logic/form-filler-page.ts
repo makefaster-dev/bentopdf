@@ -1,6 +1,6 @@
 // Self-contained Form Filler logic for standalone page
 import { createIcons, icons } from 'lucide';
-import { getPDFDocument } from '../utils/helpers.js';
+import { getPDFDocument } from '../utils/pdf-document.js';
 import { loadPdfWithPasswordPrompt } from '../utils/password-prompt.js';
 
 let viewerIframe: HTMLIFrameElement | null = null;

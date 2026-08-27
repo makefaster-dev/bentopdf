@@ -1,5 +1,5 @@
 import { showLoader, hideLoader, showAlert } from './ui.js';
-import { getPDFDocument } from './utils/helpers.js';
+import { getPDFDocument } from './utils/pdf-document.js';
 import { state } from './state.js';
 import { toolLogic } from './logic/index.js';
 import { icons, createIcons } from 'lucide';

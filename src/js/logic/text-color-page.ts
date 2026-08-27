@@ -4,9 +4,9 @@ import {
   downloadFile,
   hexToRgb,
   formatBytes,
-  getPDFDocument,
   readFileAsArrayBuffer,
 } from '../utils/helpers.js';
+import { getPDFDocument } from '../utils/pdf-document.js';
 import { PDFDocument as PDFLibDocument } from 'pdf-lib';
 import * as pdfjsLib from 'pdfjs-dist';
 import { TextColorState } from '@/types';

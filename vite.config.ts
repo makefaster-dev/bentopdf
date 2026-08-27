@@ -419,6 +419,42 @@ function flattenPagesPlugin(): Plugin {
   };
 }
 
+/**
+ * Inline the shared render-blocking stylesheet into the entry page so first
+ * paint does not wait on an extra CSS round trip. Only the root entry page is
+ * rewritten: the other pages keep the cacheable external stylesheet.
+ */
+function inlineEntryCssPlugin(): Plugin {
+  return {
+    name: 'inline-entry-css',
+    apply: 'build',
+    enforce: 'post',
+    writeBundle(options) {
+      const outDir = options.dir;
+      if (!outDir) return;
+      const entryPath = resolve(outDir, 'index.html');
+      if (!fs.existsSync(entryPath)) return;
+      const html = fs.readFileSync(entryPath, 'utf8');
+      const linkRegex =
+        /<link rel="stylesheet"[^>]*href="([^"]+\/style-[^"]+\.css)"[^>]*>/;
+      const match = html.match(linkRegex);
+      if (!match) return;
+      const cssPath = resolve(
+        outDir,
+        match[1]
+          .replace(/^\//, '')
+          .replace(getBasePath().replace(/^\//, ''), '')
+      );
+      if (!fs.existsSync(cssPath)) return;
+      const css = fs.readFileSync(cssPath, 'utf8');
+      fs.writeFileSync(
+        entryPath,
+        html.replace(linkRegex, () => `<style>${css}</style>`)
+      );
+    },
+  };
+}
+
 function swPrecachePlugin(): Plugin {
   const workerAssetPattern = /^assets\/pdf\.worker(\.min)?-[\w-]+\.m?js$/;
   const placeholderPattern = /const PRECACHE_ASSETS = \[[\s\S]*?\];/;
@@ -541,6 +577,7 @@ export default defineConfig(() => {
         },
       }),
       languageRouterPlugin(),
+      inlineEntryCssPlugin(),
       flattenPagesPlugin(),
       rewriteHtmlPathsPlugin(),
       swPrecachePlugin(),
@@ -621,6 +658,10 @@ export default defineConfig(() => {
       },
     },
     build: {
+      // Do not emit <link rel="modulepreload"> for the whole static import
+      // graph: the large shared chunks were fetched at high priority before
+      // first paint and competed with the render-blocking CSS and fonts.
+      modulePreload: false,
       rollupOptions: {
         input: {
           main:

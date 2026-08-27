@@ -1,20 +1,18 @@
 import { resetState } from './state.js';
-import { formatBytes, getPDFDocument } from './utils/helpers.js';
+import { formatBytes } from './utils/helpers.js';
 import {
   renderPagesProgressively,
   cleanupLazyRendering,
 } from './utils/render-utils.js';
 import { initPagePreview } from './utils/page-preview.js';
-import { icons, createIcons } from 'lucide';
+import { renderIcons } from './utils/icons.js';
 import Sortable from 'sortablejs';
 import {
   getRotationState,
   updateRotationState,
 } from './utils/rotation-state.js';
-import * as pdfjsLib from 'pdfjs-dist';
 import { t } from './i18n/i18n';
 import type { FileInputOptions } from '@/types';
-import './utils/setup-pdf-worker.js';
 
 // Centralizing DOM element selection
 export const dom = {
@@ -225,6 +223,7 @@ export const renderPageThumbnails = async (
   showLoader(t('multiTool.renderingTitle'));
 
   const pdfData = await pdfDoc.save();
+  const { getPDFDocument } = await import('./utils/pdf-document.js');
   const pdf = await getPDFDocument({ data: pdfData }).promise;
 
   // Function to create wrapper element for each page
@@ -421,7 +420,7 @@ export const renderPageThumbnails = async (
         showLoader(`Rendering page previews: ${current}/${total}`);
       },
       onBatchComplete: () => {
-        createIcons({ icons });
+        void renderIcons();
       },
       shouldCancel: () => {
         return container.dataset.renderId !== currentRenderId.toString();
@@ -435,7 +434,7 @@ export const renderPageThumbnails = async (
     }
 
     // Reinitialize lucide icons for dynamically added elements
-    createIcons({ icons });
+    void renderIcons();
 
     // Attach Quick Look page preview
     initPagePreview(container, pdf);

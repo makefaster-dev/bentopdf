@@ -47,7 +47,7 @@ vi.mock('../js/utils/tesseract-runtime', () => ({
   createConfiguredTesseractWorker,
 }));
 
-vi.mock('../js/utils/helpers.js', () => ({
+vi.mock('../js/utils/pdf-document.js', () => ({
   getPDFDocument,
 }));
 

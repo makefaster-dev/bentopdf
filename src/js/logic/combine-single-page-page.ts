@@ -1,10 +1,6 @@
 import { showLoader, hideLoader, showAlert } from '../ui.js';
-import {
-  downloadFile,
-  formatBytes,
-  hexToRgb,
-  getPDFDocument,
-} from '../utils/helpers.js';
+import { downloadFile, formatBytes, hexToRgb } from '../utils/helpers.js';
+import { getPDFDocument } from '../utils/pdf-document.js';
 import { createIcons, icons } from 'lucide';
 import { PDFDocument as PDFLibDocument, rgb } from 'pdf-lib';
 import * as pdfjsLib from 'pdfjs-dist';

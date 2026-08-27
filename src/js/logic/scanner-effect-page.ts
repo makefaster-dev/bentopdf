@@ -3,8 +3,8 @@ import {
   downloadFile,
   formatBytes,
   readFileAsArrayBuffer,
-  getPDFDocument,
 } from '../utils/helpers.js';
+import { getPDFDocument } from '../utils/pdf-document.js';
 import { createIcons, icons } from 'lucide';
 import { PDFDocument } from 'pdf-lib';
 import { applyScannerEffect } from '../utils/image-effects.js';

@@ -3,9 +3,9 @@ import {
   downloadFile,
   formatBytes,
   readFileAsArrayBuffer,
-  getPDFDocument,
   getCleanPdfFilename,
 } from '../utils/helpers.js';
+import { getPDFDocument } from '../utils/pdf-document.js';
 import { createIcons, icons } from 'lucide';
 import JSZip from 'jszip';
 import * as pdfjsLib from 'pdfjs-dist';

@@ -1,8 +1,5 @@
-import {
-  formatBytes,
-  readFileAsArrayBuffer,
-  getPDFDocument,
-} from '../utils/helpers';
+import { formatBytes, readFileAsArrayBuffer } from '../utils/helpers';
+import { getPDFDocument } from '../utils/pdf-document';
 import { initializeGlobalShortcuts } from '../utils/shortcuts-init.js';
 import { createIcons, icons } from 'lucide';
 import { loadPdfWithPasswordPrompt } from '../utils/password-prompt.js';

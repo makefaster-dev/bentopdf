@@ -10,7 +10,7 @@ import {
   calculateSpaceTransform,
   scaleOcrPageToPdfPoints,
 } from './hocr-transform.js';
-import { getPDFDocument } from './helpers.js';
+import { getPDFDocument } from './pdf-document.js';
 import { loadPdfDocument } from './load-pdf-document.js';
 import { createConfiguredTesseractWorker } from './tesseract-runtime.js';
 

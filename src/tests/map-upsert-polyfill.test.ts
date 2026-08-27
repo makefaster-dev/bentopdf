@@ -107,16 +107,16 @@ describe('Map upsert polyfill', () => {
   });
 
   it('loads before PDF.js so render can use the methods', () => {
-    const mainSource = readFileSync(
-      join(process.cwd(), 'src/js/main.ts'),
+    const pdfDocumentSource = readFileSync(
+      join(process.cwd(), 'src/js/utils/pdf-document.ts'),
       'utf8'
     );
-    const polyfillImport = "import './utils/map-upsert-polyfill.js';";
+    const polyfillImport = "import './map-upsert-polyfill.js';";
     const pdfjsImport = "import * as pdfjsLib from 'pdfjs-dist';";
 
-    expect(mainSource.startsWith(polyfillImport)).toBe(true);
-    expect(mainSource.indexOf(polyfillImport)).toBeLessThan(
-      mainSource.indexOf(pdfjsImport)
+    expect(pdfDocumentSource.startsWith(polyfillImport)).toBe(true);
+    expect(pdfDocumentSource.indexOf(polyfillImport)).toBeLessThan(
+      pdfDocumentSource.indexOf(pdfjsImport)
     );
   });
 });

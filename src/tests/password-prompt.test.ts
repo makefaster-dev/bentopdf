@@ -6,9 +6,12 @@ let mockReadFileAsArrayBuffer: Mock;
 let mockDecryptPdfBytes: Mock;
 
 vi.mock('@/js/utils/helpers.js', () => ({
-  getPDFDocument: (...args: unknown[]) => mockGetPDFDocument(...args),
   readFileAsArrayBuffer: (...args: unknown[]) =>
     mockReadFileAsArrayBuffer(...args),
+}));
+
+vi.mock('@/js/utils/pdf-document.js', () => ({
+  getPDFDocument: (...args: unknown[]) => mockGetPDFDocument(...args),
 }));
 
 vi.mock('@/js/utils/pdf-decrypt.js', () => ({

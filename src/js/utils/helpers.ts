@@ -1,11 +1,8 @@
-import createModule from '@neslinesli93/qpdf-wasm';
 import type { QpdfInstanceExtended } from '@/types';
 import { showLoader, hideLoader, showAlert } from '../ui.js';
-import { createIcons } from 'lucide';
+import { renderIcons } from './icons.js';
 import { state, resetState } from '../state.js';
-import * as pdfjsLib from 'pdfjs-dist';
 import DOMPurify from 'dompurify';
-import type { DocumentInitParameters } from 'pdfjs-dist/types/src/display/api';
 
 const STANDARD_SIZES = {
   A4: { width: 595.28, height: 841.89 },
@@ -172,6 +169,7 @@ export async function initializeQpdf(): Promise<QpdfInstanceExtended> {
 
   showLoader('Initializing PDF engine...');
   try {
+    const { default: createModule } = await import('@neslinesli93/qpdf-wasm');
     qpdfInstance = (await createModule({
       locateFile: () => import.meta.env.BASE_URL + 'qpdf.wasm',
     })) as unknown as QpdfInstanceExtended;
@@ -190,11 +188,9 @@ export async function initializeQpdf(): Promise<QpdfInstanceExtended> {
 }
 
 export function initializeIcons(): void {
-  createIcons({
-    attrs: {
-      class: 'bento-icon',
-      'stroke-width': '1.5',
-    },
+  void renderIcons({
+    class: 'bento-icon',
+    'stroke-width': '1.5',
   });
 }
 
@@ -264,31 +260,6 @@ export function resetAndReloadTool(preResetCallback?: () => void) {
     ) as HTMLElement;
     if (element) element.click();
   }
-}
-
-/**
- * Wrapper for pdfjsLib.getDocument that adds the required wasmUrl configuration.
- * Use this instead of calling pdfjsLib.getDocument directly.
- * @param src The source to load (url string, typed array, or parameters object)
- * @returns The PDF loading task
- */
-export function getPDFDocument(
-  src: string | Uint8Array | ArrayBuffer | DocumentInitParameters
-) {
-  let params: DocumentInitParameters;
-
-  if (typeof src === 'string') {
-    params = { url: src };
-  } else if (src instanceof Uint8Array || src instanceof ArrayBuffer) {
-    params = { data: src };
-  } else {
-    params = src;
-  }
-
-  return pdfjsLib.getDocument({
-    ...params,
-    wasmUrl: import.meta.env.BASE_URL + 'pdfjs-viewer/wasm/',
-  });
 }
 
 /**

@@ -2,12 +2,8 @@ import { showLoader, hideLoader, showAlert } from '../ui.js';
 import { t } from '../i18n/i18n';
 import { createIcons, icons } from 'lucide';
 import * as pdfjsLib from 'pdfjs-dist';
-import {
-  downloadFile,
-  getPDFDocument,
-  formatBytes,
-  initializeQpdf,
-} from '../utils/helpers.js';
+import { downloadFile, formatBytes, initializeQpdf } from '../utils/helpers.js';
+import { getPDFDocument } from '../utils/pdf-document.js';
 import { loadPdfWithPasswordPrompt } from '../utils/password-prompt.js';
 import { state } from '../state.js';
 import {
