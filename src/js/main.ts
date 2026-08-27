@@ -2,7 +2,7 @@ import './utils/map-upsert-polyfill.js';
 import { categories } from './config/tools.js';
 import { dom, switchView, hideAlert } from './ui.js';
 import { ShortcutsManager } from './logic/shortcuts.js';
-import { createIcons, icons } from 'lucide';
+import { renderIcons } from './utils/icons.js';
 import '@phosphor-icons/web/regular';
 import '../css/styles.css';
 import {
@@ -489,7 +489,7 @@ const init = async () => {
         searchResultsContainer.appendChild(tool);
       });
 
-      createIcons({ icons });
+      void renderIcons();
     });
 
     window.addEventListener('keydown', function (e) {
@@ -537,7 +537,7 @@ const init = async () => {
     });
   }
 
-  createIcons({ icons });
+  void renderIcons();
   console.log('Please share our tool and share the love!');
 
   const githubStarsElements = [
@@ -1138,7 +1138,7 @@ const init = async () => {
       }
     });
 
-    createIcons({ icons });
+    void renderIcons();
   }
 
   const scrollToTopBtn = document.getElementById('scroll-to-top-btn');

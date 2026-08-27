@@ -5,7 +5,7 @@ import {
   cleanupLazyRendering,
 } from './utils/render-utils.js';
 import { initPagePreview } from './utils/page-preview.js';
-import { icons, createIcons } from 'lucide';
+import { renderIcons } from './utils/icons.js';
 import Sortable from 'sortablejs';
 import {
   getRotationState,
@@ -420,7 +420,7 @@ export const renderPageThumbnails = async (
         showLoader(`Rendering page previews: ${current}/${total}`);
       },
       onBatchComplete: () => {
-        createIcons({ icons });
+        void renderIcons();
       },
       shouldCancel: () => {
         return container.dataset.renderId !== currentRenderId.toString();
@@ -434,7 +434,7 @@ export const renderPageThumbnails = async (
     }
 
     // Reinitialize lucide icons for dynamically added elements
-    createIcons({ icons });
+    void renderIcons();
 
     // Attach Quick Look page preview
     initPagePreview(container, pdf);

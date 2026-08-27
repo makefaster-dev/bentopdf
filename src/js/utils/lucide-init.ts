@@ -1,5 +1,5 @@
-import { createIcons, icons } from 'lucide';
+import { renderIcons } from './icons.js';
 
 document.addEventListener('DOMContentLoaded', () => {
-  createIcons({ icons });
+  void renderIcons();
 });

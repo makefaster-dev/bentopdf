@@ -1,6 +1,6 @@
 import type { QpdfInstanceExtended } from '@/types';
 import { showLoader, hideLoader, showAlert } from '../ui.js';
-import { createIcons } from 'lucide';
+import { renderIcons } from './icons.js';
 import { state, resetState } from '../state.js';
 import DOMPurify from 'dompurify';
 
@@ -188,11 +188,9 @@ export async function initializeQpdf(): Promise<QpdfInstanceExtended> {
 }
 
 export function initializeIcons(): void {
-  createIcons({
-    attrs: {
-      class: 'bento-icon',
-      'stroke-width': '1.5',
-    },
+  void renderIcons({
+    class: 'bento-icon',
+    'stroke-width': '1.5',
   });
 }
 
