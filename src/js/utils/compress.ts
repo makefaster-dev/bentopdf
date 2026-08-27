@@ -1,5 +1,5 @@
 import { PDFDocument } from 'pdf-lib';
-import { getPDFDocument } from './helpers.js';
+import { getPDFDocument } from './pdf-document.js';
 import { loadPyMuPDF } from './pymupdf-loader.js';
 
 export const CONDENSE_PRESETS = {

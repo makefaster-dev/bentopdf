@@ -5,8 +5,8 @@ import {
   escapeHtml,
   readFileAsArrayBuffer,
   formatBytes,
-  getPDFDocument,
 } from '../utils/helpers.js';
+import { getPDFDocument } from '../utils/pdf-document.js';
 import { createIcons, icons } from 'lucide';
 import { loadPyMuPDF } from '../utils/pymupdf-loader.js';
 import { loadPdfWithPasswordPrompt } from '../utils/password-prompt.js';

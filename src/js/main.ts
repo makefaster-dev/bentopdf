@@ -1,11 +1,9 @@
 import './utils/map-upsert-polyfill.js';
-import './utils/setup-pdf-worker.js';
 import { categories } from './config/tools.js';
 import { dom, switchView, hideAlert } from './ui.js';
 import { ShortcutsManager } from './logic/shortcuts.js';
 import { createIcons, icons } from 'lucide';
 import '@phosphor-icons/web/regular';
-import * as pdfjsLib from 'pdfjs-dist';
 import '../css/styles.css';
 import {
   escapeHtml,

@@ -3,7 +3,8 @@ import { degrees, PDFDocument as PDFLibDocument, PDFPage } from 'pdf-lib';
 import * as pdfjsLib from 'pdfjs-dist';
 import JSZip from 'jszip';
 import Sortable from 'sortablejs';
-import { downloadFile, getPDFDocument } from '../utils/helpers';
+import { downloadFile } from '../utils/helpers';
+import { getPDFDocument } from '../utils/pdf-document';
 import { loadPdfWithPasswordPrompt } from '../utils/password-prompt.js';
 import {
   renderPagesProgressively,

@@ -1,9 +1,6 @@
 import { showLoader, hideLoader, showAlert } from '../ui.js';
-import {
-  downloadFile,
-  readFileAsArrayBuffer,
-  getPDFDocument,
-} from '../utils/helpers.js';
+import { downloadFile, readFileAsArrayBuffer } from '../utils/helpers.js';
+import { getPDFDocument } from '../utils/pdf-document.js';
 import { state } from '../state.js';
 
 export async function pdfToMarkdown() {

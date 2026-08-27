@@ -7,11 +7,8 @@ import {
   renderFileDisplay,
   switchView,
 } from '../ui.js';
-import {
-  formatIsoDate,
-  readFileAsArrayBuffer,
-  getPDFDocument,
-} from '../utils/helpers.js';
+import { formatIsoDate, readFileAsArrayBuffer } from '../utils/helpers.js';
+import { getPDFDocument } from '../utils/pdf-document.js';
 import { setupCanvasEditor } from '../canvasEditor.js';
 import { toolLogic } from '../logic/index.js';
 import { renderDuplicateOrganizeThumbnails } from '../logic/duplicate-organize.js';

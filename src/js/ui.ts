@@ -1,5 +1,5 @@
 import { resetState } from './state.js';
-import { formatBytes, getPDFDocument } from './utils/helpers.js';
+import { formatBytes } from './utils/helpers.js';
 import {
   renderPagesProgressively,
   cleanupLazyRendering,
@@ -11,10 +11,8 @@ import {
   getRotationState,
   updateRotationState,
 } from './utils/rotation-state.js';
-import * as pdfjsLib from 'pdfjs-dist';
 import { t } from './i18n/i18n';
 import type { FileInputOptions } from '@/types';
-import './utils/setup-pdf-worker.js';
 
 // Centralizing DOM element selection
 export const dom = {
@@ -225,6 +223,7 @@ export const renderPageThumbnails = async (
   showLoader(t('multiTool.renderingTitle'));
 
   const pdfData = await pdfDoc.save();
+  const { getPDFDocument } = await import('./utils/pdf-document.js');
   const pdf = await getPDFDocument({ data: pdfData }).promise;
 
   // Function to create wrapper element for each page

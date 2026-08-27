@@ -1,5 +1,4 @@
-import * as pdfjsLib from 'pdfjs-dist';
-import './setup-pdf-worker.js';
+import type * as pdfjsLib from 'pdfjs-dist';
 
 /**
  * Configuration for progressive rendering

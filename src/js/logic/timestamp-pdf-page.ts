@@ -5,8 +5,8 @@ import {
   readFileAsArrayBuffer,
   formatBytes,
   downloadFile,
-  getPDFDocument,
 } from '../utils/helpers.js';
+import { getPDFDocument } from '../utils/pdf-document.js';
 import { TIMESTAMP_TSA_PRESETS } from '../config/timestamp-tsa.js';
 import { timestampPdf } from './digital-sign-pdf.js';
 
