@@ -658,6 +658,10 @@ export default defineConfig(() => {
       },
     },
     build: {
+      // Do not emit <link rel="modulepreload"> for the whole static import
+      // graph: the large shared chunks were fetched at high priority before
+      // first paint and competed with the render-blocking CSS and fonts.
+      modulePreload: false,
       rollupOptions: {
         input: {
           main:
